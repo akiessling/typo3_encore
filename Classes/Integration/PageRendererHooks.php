@@ -61,10 +61,11 @@ final class PageRendererHooks
                 }
 
                 $position = ($jsFile['section'] ?? '') === self::PART_FOOTER ? TagRendererInterface::POSITION_FOOTER : '';
+                $registerForHttp2Push = (bool) ($jsFile['tagAttributes']['registerForHttp2Push'] ?? true);
 
-                unset($params[$includeType][$key], $jsFile['file'], $jsFile['section'], $jsFile['integrity']);
+                unset($params[$includeType][$key], $jsFile['file'], $jsFile['section'], $jsFile['integrity'], $jsFile['tagAttributes']['registerForHttp2Push']);
 
-                $scriptTag = new ScriptTag($entryName, $position, $buildName, $pageRenderer, $jsFile, true, $isLibrary);
+                $scriptTag = new ScriptTag($entryName, $position, $buildName, $pageRenderer, $jsFile, $registerForHttp2Push, $isLibrary);
 
                 $this->tagRenderer->renderWebpackScriptTags($scriptTag);
             }
@@ -89,9 +90,12 @@ final class PageRendererHooks
                     $entryName = $buildAndEntryName[0];
                 }
 
-                unset($params[$includeType][$key], $cssFile['file']);
+                $registerForHttp2Push = (bool) ($cssFile['tagAttributes']['registerForHttp2Push'] ?? true);
 
-                $linkTag = new LinkTag($entryName, 'all', $buildName, $pageRenderer, $cssFile);
+                unset($params[$includeType][$key], $cssFile['file'], $cssFile['tagAttributes']['registerForHttp2Push']);
+
+
+                $linkTag = new LinkTag($entryName, 'all', $buildName, $pageRenderer, $cssFile, $registerForHttp2Push);
                 $this->tagRenderer->renderWebpackLinkTags($linkTag);
             }
         }
