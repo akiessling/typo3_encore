@@ -30,11 +30,13 @@ final class FileType
      */
     private const FONT = 'font';
 
+    private const IMAGE = 'image';
+
     private readonly string $type;
 
     private function __construct(string $type)
     {
-        Assert::inArray($type, [self::STYLE, self::SCRIPT, self::FONT]);
+        Assert::inArray($type, [self::STYLE, self::SCRIPT, self::FONT, self::IMAGE]);
 
         $this->type = $type;
     }
